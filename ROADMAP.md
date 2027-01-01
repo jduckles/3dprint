@@ -25,9 +25,12 @@ Tasks:
         settings references, cut-list workflows
   - [ ] Snap-fit calculators beyond snapfit.nl (e.g. BASF Snapfit app)
   - [ ] Print-farm / maintenance checklists worth adopting
+- [ ] Keep the taxonomy small: add a directory category only when a sprint has
+      two or more tools for it
 - [ ] Write one-line "why keep this" notes for each promoted tool
 
-Done: shelf updated, keepers documented, rejects removed or listed as rejected.
+Done: Bench picks and directory updated, keepers documented, rejects removed
+or listed as rejected.
 
 ## Sprint 2 — First homegrown configurator
 
