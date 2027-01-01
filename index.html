@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Print Bench — 3D printing tools &amp; links</title>
+<meta name="description" content="Box configurators we built, tools worth bookmarking, and sprints to make more.">
+<style>
+  :root {
+    --bg: #faf7f2;
+    --card: #ffffff;
+    --ink: #262219;
+    --muted: #6f6759;
+    --line: #e8e1d4;
+    --accent: #d95d2b;
+    --accent-soft: #fcefe6;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 1.25rem; }
+
+  header {
+    background: linear-gradient(160deg, #2c2620 0%, #443a2e 55%, #5a4632 100%);
+    color: #f6efe4;
+    padding: 4.5rem 0 4rem;
+  }
+  header .brand {
+    font-size: 0.85rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #d8c9ae;
+    margin-bottom: 1rem;
+  }
+  header h1 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.15;
+  }
+  header p.tagline {
+    margin: 0 0 2rem;
+    font-size: 1.15rem;
+    color: #e5d9c4;
+    max-width: 40rem;
+  }
+  .btn {
+    display: inline-block;
+    padding: 0.6rem 1.1rem;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    margin-right: 0.6rem;
+    margin-bottom: 0.6rem;
+  }
+  .btn.primary { background: var(--accent); color: #fff; }
+  .btn.ghost { border: 1px solid #8a7a61; color: #f0e6d2; }
+  .btn:hover { filter: brightness(1.08); }
+
+  section { padding: 3rem 0 1rem; }
+  section h2 {
+    margin: 0 0 0.35rem;
+    font-size: 1.6rem;
+  }
+  section p.sub {
+    margin: 0 0 1.5rem;
+    color: var(--muted);
+    max-width: 44rem;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.25rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 120ms ease, box-shadow 120ms ease;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(60, 45, 25, 0.12);
+  }
+  .card h3 { margin: 0; font-size: 1.1rem; }
+  .card p { margin: 0; color: var(--muted); font-size: 0.95rem; flex-grow: 1; }
+  .card .meta {
+    font-size: 0.82rem;
+    color: var(--muted);
+    word-break: break-all;
+  }
+  .card .open { font-weight: 600; font-size: 0.95rem; }
+  .badge {
+    align-self: flex-start;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-radius: 999px;
+    padding: 0.15rem 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+
+  .strip {
+    background: var(--accent-soft);
+    border: 1px solid #f3d9c6;
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    margin-top: 1.5rem;
+  }
+  .strip h3 { margin: 0 0 0.35rem; }
+  .strip p { margin: 0; color: #7a5c47; }
+
+  .sprints { list-style: none; margin: 0; padding: 0; }
+  .sprints li {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.75rem;
+  }
+  .sprints strong { display: block; margin-bottom: 0.2rem; }
+  .sprints span { color: var(--muted); font-size: 0.95rem; }
+  .sprints .done {
+    color: #2e7d4f;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+  }
+
+  footer {
+    margin-top: 3rem;
+    padding: 2rem 0 2.5rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand">jduckles / 3dprint</div>
+    <h1>The Print Bench</h1>
+    <p class="tagline">
+      Box configurators we built, tools worth bookmarking, and sprints to make
+      more. Static pages, no installs, nothing to sign up for.
+    </p>
+    <a class="btn primary" href="#tools">Open the configurators</a>
+    <a class="btn ghost" href="#roadmap">See the roadmap</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="tools">
+    <h2>Our tools</h2>
+    <p class="sub">
+      Parametric boxes we model and share as static pages. Both are built with
+      <a href="https://studio.replicad.xyz/" target="_blank" rel="noopener">ReplicAD Studio</a> —
+      the same approach we'll use for the next ones.
+    </p>
+    <div class="grid">
+      <a class="card" href="tools/simple-sliding-box.html">
+        <span class="badge">Configurator</span>
+        <h3>Simple Sliding Box</h3>
+        <p>A simple box with a sliding lid. Size it in the embedded viewer, then export and print.</p>
+        <span class="open">Open configurator &rarr;</span>
+      </a>
+      <a class="card" href="tools/sliding-lid-box.html">
+        <span class="badge">Configurator</span>
+        <h3>Sliding Lid Box</h3>
+        <p>The sliding-lid family, tuned in the ReplicAD Studio viewer. Configure, export, print.</p>
+        <span class="open">Open configurator &rarr;</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="shelf">
+    <h2>The shelf</h2>
+    <p class="sub">
+      Tools we keep coming back to. Each one opens in a new tab; more get curated
+      in the sprints below.
+    </p>
+    <div class="grid">
+      <a class="card" href="https://gridfinity.perplexinglabs.com/" target="_blank" rel="noopener">
+        <h3>Gridfinity Generator</h3>
+        <p>Generate Gridfinity bins, baseplates, and accessories right in the browser.</p>
+        <span class="meta">gridfinity.perplexinglabs.com</span>
+      </a>
+      <a class="card" href="https://layerling.com/" target="_blank" rel="noopener">
+        <h3>Layerling</h3>
+        <p>Easy browser CAD for 3D printing: shapes, holes, threads, Gridfinity bins. Free, no account, and you can self-host it.</p>
+        <span class="meta">layerling.com</span>
+      </a>
+      <a class="card" href="https://solidcraft.io/" target="_blank" rel="noopener">
+        <h3>SolidCraft</h3>
+        <p>Open-source parametric CAD for desktop and web. Change a parameter, watch the part rebuild.</p>
+        <span class="meta">solidcraft.io</span>
+      </a>
+      <a class="card" href="https://studio.replicad.xyz/" target="_blank" rel="noopener">
+        <h3>ReplicAD Studio</h3>
+        <p>The parametric modeler behind our two configurators — the tool we'll use to build our own.</p>
+        <span class="meta">studio.replicad.xyz</span>
+      </a>
+      <a class="card" href="https://snapfit.nl/" target="_blank" rel="noopener">
+        <h3>Gridfinity &ldquo;Snapfit&rdquo;</h3>
+        <p>An open storage-grid standard with snap-fit notches, plus a free STL catalog of grids and bins.</p>
+        <span class="meta">snapfit.nl</span>
+      </a>
+    </div>
+    <div class="strip">
+      <h3>Want to build your own?</h3>
+      <p>
+        ReplicAD Studio turns a parametric model into a shareable, embeddable page — exactly how
+        the two boxes above got here. Layerling and SolidCraft are open source and self-hostable
+        when we outgrow the hosted versions.
+      </p>
+    </div>
+  </section>
+
+  <section id="laser">
+    <h2>Laser cutting</h2>
+    <p class="sub">
+      Finger-joint boxes and friends. MakerCase for now; more laser tools and
+      settings get curated in the sprints below.
+    </p>
+    <div class="grid">
+      <a class="card" href="https://www.makercase.com/#/" target="_blank" rel="noopener">
+        <h3>MakerCase</h3>
+        <p>Parametric finger-joint box generator in the browser. Made for laser cutting, and a great source of box ideas to print, too.</p>
+        <span class="open">Open MakerCase &rarr;</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="roadmap">
+    <h2>Roadmap</h2>
+    <p class="sub">
+      Short work sprints, curated together. Full detail in
+      <a href="https://github.com/jduckles/3dprint/blob/main/ROADMAP.md" target="_blank" rel="noopener">ROADMAP.md</a>.
+    </p>
+    <ul class="sprints">
+      <li>
+        <strong>Sprint 0 — Scaffold <span class="done">DONE</span></strong>
+        <span>This page, the two box configurators, and static hosting on GitHub Pages.</span>
+      </li>
+      <li>
+        <strong>Sprint 1 — Curation pass</strong>
+        <span>Vet the shelf, research candidates (Gridfinity ecosystem, slicer and calibration tools, laser cutting references, filament references), and promote the keepers.</span>
+      </li>
+      <li>
+        <strong>Sprint 2 — First homegrown configurator</strong>
+        <span>Build one new tool in ReplicAD Studio and ship it as a static page here.</span>
+      </li>
+      <li>
+        <strong>Sprint 3 — Printer care toolkit</strong>
+        <span>Maintenance checklists and calibration print packs to keep the printer cruising.</span>
+      </li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>
+      Static site, no build step. To add a tool: drop an HTML file in <code>tools/</code>
+      (or a card for an external link) and commit — Pages picks it up.
+      <a href="https://github.com/jduckles/3dprint" target="_blank" rel="noopener">Repo</a>.
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
