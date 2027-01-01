@@ -23,6 +23,10 @@ index.html                  landing page: bench picks, configurators, directory
 tools/
   simple-sliding-box.html   "Parametric Box with Lid" customizer (Billiam, Printables)
   sliding-lid-box.html      "Parametric Sliding Lid Box" customizer (Billiam, Printables)
+previews/
+  render.py                 STL -> wireframe PNG renderer (numpy, matplotlib)
+  box-with-lid.png
+  sliding-lid-box.png
 ROADMAP.md                  work sprints
 ```
 
@@ -49,7 +53,17 @@ roadmap so they don't get re-researched.
    iframe embed like the existing ones) and add a card under "Configurators".
    Keep attribution for anything not ours.
 2. For a link: add one row to the right category in the directory.
-3. Commit. GitHub Pages picks it up on the default branch.
+3. Preview: render a wireframe PNG from an STL of the tool's output and put it
+   on the card:
+
+   ```sh
+   python3 previews/render.py input.stl previews/<slug>.png   # needs numpy, matplotlib
+   ```
+
+   Previews are committed static images — no viewer JS on the site. STLs
+   themselves aren't committed; they come from the configurator's export or
+   the model's own code.
+4. Commit. GitHub Pages picks it up on the default branch.
 
 ## Roadmap
 
