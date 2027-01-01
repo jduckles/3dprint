@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Print Bench — 3D printing tools &amp; links</title>
-<meta name="description" content="Box configurators we built, tools worth bookmarking, and sprints to make more.">
+<meta name="description" content="Box configurators, tools worth bookmarking, and more on the way.">
 <style>
   :root {
-    --bg: #faf7f2;
+    --bg: #f3f6f1;
     --card: #ffffff;
-    --ink: #262219;
-    --muted: #6f6759;
-    --line: #e8e1d4;
-    --accent: #d95d2b;
-    --accent-soft: #fcefe6;
+    --ink: #232a22;
+    --muted: #64705f;
+    --line: #dde4d9;
+    --accent: #3c6b4a;
+    --accent-soft: #e5efe4;
     --radius: 14px;
   }
   * { box-sizing: border-box; }
@@ -29,16 +29,9 @@
   .wrap { max-width: 1000px; margin: 0 auto; padding: 0 1.25rem; }
 
   header {
-    background: linear-gradient(160deg, #2c2620 0%, #443a2e 55%, #5a4632 100%);
-    color: #f6efe4;
+    background: linear-gradient(160deg, #1d2a1f 0%, #2b4030 55%, #3b5741 100%);
+    color: #f0f4ec;
     padding: 4.5rem 0 4rem;
-  }
-  header .brand {
-    font-size: 0.85rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: #d8c9ae;
-    margin-bottom: 1rem;
   }
   header h1 {
     margin: 0 0 0.75rem;
@@ -48,7 +41,7 @@
   header p.tagline {
     margin: 0 0 2rem;
     font-size: 1.15rem;
-    color: #e5d9c4;
+    color: #d3dfcd;
     max-width: 40rem;
   }
   .btn {
@@ -61,7 +54,7 @@
     margin-bottom: 0.6rem;
   }
   .btn.primary { background: var(--accent); color: #fff; }
-  .btn.ghost { border: 1px solid #8a7a61; color: #f0e6d2; }
+  .btn.ghost { border: 1px solid #7c8f76; color: #e9f0e4; }
   .btn:hover { filter: brightness(1.08); }
 
   section { padding: 3rem 0 1rem; }
@@ -94,7 +87,7 @@
   }
   .card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 22px rgba(60, 45, 25, 0.12);
+    box-shadow: 0 8px 22px rgba(30, 50, 35, 0.12);
   }
   .card h3 { margin: 0; font-size: 1.1rem; }
   .card p { margin: 0; color: var(--muted); font-size: 0.95rem; flex-grow: 1; }
@@ -117,30 +110,13 @@
 
   .strip {
     background: var(--accent-soft);
-    border: 1px solid #f3d9c6;
+    border: 1px solid #c8dbc5;
     border-radius: var(--radius);
     padding: 1.25rem 1.5rem;
     margin-top: 1.5rem;
   }
   .strip h3 { margin: 0 0 0.35rem; }
-  .strip p { margin: 0; color: #7a5c47; }
-
-  .sprints { list-style: none; margin: 0; padding: 0; }
-  .sprints li {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 1rem 1.25rem;
-    margin-bottom: 0.75rem;
-  }
-  .sprints strong { display: block; margin-bottom: 0.2rem; }
-  .sprints span { color: var(--muted); font-size: 0.95rem; }
-  .sprints .done {
-    color: #2e7d4f;
-    font-weight: 700;
-    font-size: 0.8rem;
-    letter-spacing: 0.05em;
-  }
+  .strip p { margin: 0; color: #45604a; }
 
   footer {
     margin-top: 3rem;
@@ -155,25 +131,24 @@
 
 <header>
   <div class="wrap">
-    <div class="brand">jduckles / 3dprint</div>
     <h1>The Print Bench</h1>
     <p class="tagline">
-      Box configurators we built, tools worth bookmarking, and sprints to make
-      more. Static pages, no installs, nothing to sign up for.
+      Box configurators, tools worth bookmarking, and more on the way.
+      Static pages, no installs, nothing to sign up for.
     </p>
     <a class="btn primary" href="#tools">Open the configurators</a>
-    <a class="btn ghost" href="#roadmap">See the roadmap</a>
+    <a class="btn ghost" href="#shelf">Browse the shelf</a>
   </div>
 </header>
 
 <main class="wrap">
 
   <section id="tools">
-    <h2>Our tools</h2>
+    <h2>Configurators</h2>
     <p class="sub">
-      Parametric boxes we model and share as static pages. Both are built with
-      <a href="https://studio.replicad.xyz/" target="_blank" rel="noopener">ReplicAD Studio</a> —
-      the same approach we'll use for the next ones.
+      Parametric boxes shared as static pages. Both are built with
+      <a href="https://studio.replicad.xyz/" target="_blank" rel="noopener">ReplicAD Studio</a>,
+      the same approach behind future tools.
     </p>
     <div class="grid">
       <a class="card" href="tools/simple-sliding-box.html">
@@ -194,8 +169,7 @@
   <section id="shelf">
     <h2>The shelf</h2>
     <p class="sub">
-      Tools we keep coming back to. Each one opens in a new tab; more get curated
-      in the sprints below.
+      Tools worth bookmarking. Each one opens in a new tab; more get curated over time.
     </p>
     <div class="grid">
       <a class="card" href="https://gridfinity.perplexinglabs.com/" target="_blank" rel="noopener">
@@ -215,7 +189,7 @@
       </a>
       <a class="card" href="https://studio.replicad.xyz/" target="_blank" rel="noopener">
         <h3>ReplicAD Studio</h3>
-        <p>The parametric modeler behind our two configurators — the tool we'll use to build our own.</p>
+        <p>The parametric modeler behind the two configurators above — the tool for building new ones.</p>
         <span class="meta">studio.replicad.xyz</span>
       </a>
       <a class="card" href="https://snapfit.nl/" target="_blank" rel="noopener">
@@ -229,7 +203,7 @@
       <p>
         ReplicAD Studio turns a parametric model into a shareable, embeddable page — exactly how
         the two boxes above got here. Layerling and SolidCraft are open source and self-hostable
-        when we outgrow the hosted versions.
+        when hosted versions stop being enough.
       </p>
     </div>
   </section>
@@ -238,7 +212,7 @@
     <h2>Laser cutting</h2>
     <p class="sub">
       Finger-joint boxes and friends. MakerCase for now; more laser tools and
-      settings get curated in the sprints below.
+      settings get curated over time.
     </p>
     <div class="grid">
       <a class="card" href="https://www.makercase.com/#/" target="_blank" rel="noopener">
@@ -247,32 +221,6 @@
         <span class="open">Open MakerCase &rarr;</span>
       </a>
     </div>
-  </section>
-
-  <section id="roadmap">
-    <h2>Roadmap</h2>
-    <p class="sub">
-      Short work sprints, curated together. Full detail in
-      <a href="https://github.com/jduckles/3dprint/blob/main/ROADMAP.md" target="_blank" rel="noopener">ROADMAP.md</a>.
-    </p>
-    <ul class="sprints">
-      <li>
-        <strong>Sprint 0 — Scaffold <span class="done">DONE</span></strong>
-        <span>This page, the two box configurators, and static hosting on GitHub Pages.</span>
-      </li>
-      <li>
-        <strong>Sprint 1 — Curation pass</strong>
-        <span>Vet the shelf, research candidates (Gridfinity ecosystem, slicer and calibration tools, laser cutting references, filament references), and promote the keepers.</span>
-      </li>
-      <li>
-        <strong>Sprint 2 — First homegrown configurator</strong>
-        <span>Build one new tool in ReplicAD Studio and ship it as a static page here.</span>
-      </li>
-      <li>
-        <strong>Sprint 3 — Printer care toolkit</strong>
-        <span>Maintenance checklists and calibration print packs to keep the printer cruising.</span>
-      </li>
-    </ul>
   </section>
 
 </main>

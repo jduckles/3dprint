@@ -16,7 +16,7 @@ python3 -m http.server 8000
 ## Layout
 
 ```
-index.html                  landing page: tools, shelf, roadmap
+index.html                  landing page: configurators, shelf, laser cutting
 tools/
   simple-sliding-box.html   sliding box configurator (ReplicAD Studio embed)
   sliding-lid-box.html      sliding lid box configurator (ReplicAD Studio embed)
